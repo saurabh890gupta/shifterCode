@@ -493,14 +493,14 @@ csvData();
 
 
 const sgMail = require('@sendgrid/mail');
- sgMail.setApiKey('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');
-//  sgMail.setApiKey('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')
+ sgMail.setApiKey(process.env.SGKEY);
+
 // by sendGrid send mail for fake
 module.exports.FakeMail=(req,res)=>{
     console.log("hel;lo get dat")
     const msg = {
     to: 'mishra.arun18@gmail.com',
-    from: 'mishra.arun18@gmail.com',
+    from: process.env.EMAIL,
     subject: 'Sending with Twilio SendGrid is Fun',
     text: 'and easy to do anywhere, even with Node.js',
     html: '<strong>and easy to do anywhere, even with Node.js</strong>',
@@ -973,7 +973,7 @@ module.exports.simplePdfUpload= (req, res) => {
 }
 // const pdf2html = require('pdf2html')
 
-const pdfshift = require('pdfshift')('e5e5f96b75a9416f8ab24f28585e8d25');
+const pdfshift = require('pdfshift')(process.env.PDFCODE);
 PDFParser = require("pdf2json");
 // PFParser = require("./pdf2json/pfparser");
 const streamBuffers = require('stream-buffers');
