@@ -2,8 +2,8 @@
 var mongoose = require('mongoose');
 
 //Set up default mongoose connection
-// var mongoDB ="mongodb+srv://saurabh:saurabh890@cluster0-son5o.mongodb.net/test?retryWrites=true&w=majority"
- var mongoDB = 'mongodb://127.0.0.1/amgularDatabasePro';
+
+ var mongoDB = 'process.env.DATABASEURL';
 mongoose.connect(mongoDB, { useNewUrlParser: true });
 
 //Get the default connection
