@@ -17,7 +17,7 @@ app.use("/public", express.static("public"));
 app.use(cookieParser());
 app.use(
   session({
-    secret: "djhxcvxfgshjfgjhgsjhfgakjeauytsdfy",
+    secret: process.env.SCERATE
     resave: false,
     saveUninitialized: true,
     cookie: { secure: true }
